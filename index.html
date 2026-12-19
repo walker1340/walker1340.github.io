@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Присоединиться к чату Bontel</title>
+    <script>
+        window.onload = function() {
+            const params = window.location.search;
+            window.location.href = "bontel://chat/join" + params;
+            setTimeout(function() {
+                document.getElementById("fallback").style.display = "block";
+            }, 1000);
+        };
+    </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px; background: #101413; color: #E0E3E1;">
+    <h2>Открытие защищенного чата Bontel...</h2>
+    <div id="fallback" style="display:none; margin-top: 20px;">
+        <p>Если приложение не открылось автоматически, нажмите кнопку:</p>
+        <a id="btn" href="#" style="background: #00E676; color: #003816; padding: 14px 28px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">Открыть Bontel</a>
+    </div>
+    <script>
+        document.getElementById("btn").href = "bontel://chat/join" + window.location.search;
+    </script>
+</body>
+</html>
